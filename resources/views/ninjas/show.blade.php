@@ -1,16 +1,14 @@
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Ninja</title>
-</head>
-<body style="background-color: #000000;">
-    <h1 style="color: #FFFFFF;">Welcome to Ninja Page</h1>
-   <ul style="color: #FFFFFF;">
-       <li>Name: {{ $ninja['name'] }}</li>
-       <li>Age: {{ $ninja['age'] }}</li>
-       <li>Skill: {{ $ninja['skill'] }}</li>
+<x-layout>
+    <h1 >Welcome to Ninja Page</h1>
+
+   <div class="bg-gray-200 p-4 rounded">
+    <ul >
+       <li>Name: {{ $ninja->name }}</li>
+       <li>Age: {{ $ninja->age }}</li>
+       <li>Skill: {{ $ninja->skill }}</li>
    </ul>
-</body>
-</html>
+    <p><strong>Skill level:</strong> {{ $ninja->skill }}</p>
+    <p><strong>About me:</strong></p>
+    <p>{{ $ninja->bio }}</p>
+  </div>
+</x-layout>

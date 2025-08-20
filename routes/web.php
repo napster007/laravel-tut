@@ -1,26 +1,13 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\NinjaControlller;
+use App\Models\Ninja;
 
 Route::get('/', function () {
     return view('welcome');
 });
 
-Route::get('/ninjas', function () {
-    $ninjas = [
-        ['name' => 'Naruto', 'age' => 30,"skill" => "Stealth", "id" => 1],
-        ['name' => 'Sakura', 'age' => 25, "skill" => "Agility", "id" => 2],
-        ['name' => 'Kakashi', 'age' => 35, "skill" => "Strength", "id" => 3],
-    ];
-    return view('ninjas.index',["greeting" => "Welcome to the Ninja Page", "ninjas" => $ninjas, "ninjas" => $ninjas]);
-});
-
-Route::get('/ninjas/{id}', function ($id) {
-    $ninjas = [
-        ['name' => 'Naruto', 'age' => 30,"skill" => "Stealth", "id" => 1],
-        ['name' => 'Sakura', 'age' => 25, "skill" => "Agility", "id" => 2],
-        ['name' => 'Kakashi', 'age' => 35, "skill" => "Strength", "id" => 3],
-    ];
-    $ninja = collect($ninjas)->firstWhere('id', $id);
-    return view('ninjas.show', ["ninja" => $ninja]);
-});
+Route::get('/ninjas', [NinjaControlller::class, 'index']);
+Route::get('/ninjas/create', [NinjaControlller::class, 'create']);
+Route::get('/ninjas/{id}', [NinjaControlller::class, 'show']);
